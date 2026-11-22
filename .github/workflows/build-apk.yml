@@ -19,6 +19,10 @@ jobs:
         run: npm install
       - name: Add Android project
         run: npx cap add android
+      - name: Allow camera
+        run: |
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.CAMERA" />#' android/app/src/main/AndroidManifest.xml
+          grep CAMERA android/app/src/main/AndroidManifest.xml || true
       - name: Sync web files
         run: npx cap sync android
       - name: Build debug APK
